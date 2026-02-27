@@ -105,7 +105,7 @@ export default function Dashboard() {
             <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white leading-none">
               <span className="text-[#ff5a00]">DASH</span> <span className="text-zinc-700">|</span> Mari Fernandez
             </h1>
-            <p className="text-zinc-500 font-bold text-[10px] tracking-[0.4em] uppercase italic opacity-60 mt-2">BI Analytics • Novo Lançamento</p>
+            <p className="text-zinc-500 font-bold text-[10px] tracking-[0.4em] uppercase italic opacity-60 mt-2">BI Analytics • No Chão da Sala</p>
           </div>
           <div className="flex gap-3">
              <div className={`${glassCard} px-6 py-3`}>

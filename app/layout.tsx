@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Dashboard Mari Fernandez",
-  description: "Saudade do Carai",
+  description: "No Chão da Sala",
 };
 
 export default function RootLayout({
