@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import { ComposableMap, Geographies, Geography, Marker, ZoomableGroup } from "react-simple-maps";
 import brazilTopoJson from "./brazil-states.json"; 
 
@@ -25,8 +25,21 @@ export default function BrazilMap({ activeState, onStateClick, data, activeMetri
     return val;
   };
 
-  const maxValues = { impressions: 9835264, visualizations: 1133198, cost: 21858.19, cpv: 0.02, cpm: 2.52 };
-  const minValues = { impressions: 0, visualizations: 0, cost: 0, cpv: 0.01, cpm: 1.71 };
+  // CÁLCULO DINÂMICO DE ESCALA (A MÁGICA DO BI)
+  // Agora o mapa descobre sozinho qual é o estado mais forte e o mais fraco da campanha atual
+  const { maxValues, minValues } = useMemo(() => {
+    const metrics = ['impressions', 'visualizations', 'cost', 'cpv', 'cpm'] as const;
+    const max: Record<string, number> = {};
+    const min: Record<string, number> = {};
+    
+    metrics.forEach(metric => {
+      const values = Object.values(data).map((d: any) => parseValue(d[metric]));
+      max[metric] = values.length > 0 ? Math.max(...values) : 1;
+      min[metric] = values.length > 0 ? Math.min(...values) : 0;
+    });
+    
+    return { maxValues: max, minValues: min };
+  }, [data]);
 
   return (
     <div className="relative w-full h-[600px] cursor-grab active:cursor-grabbing">
@@ -41,15 +54,20 @@ export default function BrazilMap({ activeState, onStateClick, data, activeMetri
               const getHeatmapColor = () => {
                 if (isActive) return "#ffffff"; 
                 if (!stateData) return "rgba(255,255,255,0.05)";
+                
                 const val = parseValue(stateData[activeMetric]);
+                const max = maxValues[activeMetric];
+                const min = minValues[activeMetric];
                 
                 let intensity;
+                
+                // Lógica invertida para custo: CPM/CPV menor brilha mais!
                 if (activeMetric === 'cpv' || activeMetric === 'cpm') {
-                  const range = maxValues[activeMetric] - minValues[activeMetric];
-                  intensity = range === 0 ? 0.8 : 1 - ((val - minValues[activeMetric]) / range);
+                  const range = max - min;
+                  intensity = range === 0 ? 0.8 : 1 - ((val - min) / range);
                   intensity = Math.max(0.25, Math.min(1, intensity));
                 } else {
-                  intensity = Math.max(0.25, Math.min(1, val / maxValues[activeMetric]));
+                  intensity = Math.max(0.25, Math.min(1, val / max));
                 }
                 
                 return `rgba(255, 90, 0, ${intensity})`; 
@@ -74,6 +92,8 @@ export default function BrazilMap({ activeState, onStateClick, data, activeMetri
             
             let displayValue = (activeMetric === 'cost' || activeMetric === 'cpm' || activeMetric === 'cpv') 
                                ? `R$ ${stateData[activeMetric]}` : abbreviateNum(stateData[activeMetric]);
+            
+            // Corrige a exibição de custo para não quebrar o layout se o número for longo
             if (activeMetric === 'cost') displayValue = `R$ ${stateData.cost.split(',')[0]}`;
 
             return (
