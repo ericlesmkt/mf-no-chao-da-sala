@@ -4,35 +4,35 @@ import BrazilMap from "@/components/BrazilMap";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-// Dados Oficiais Google Ads (Novo Lançamento - No Chão da Sala)
+// Dados Oficiais Google Ads (No Chão da Sala - 48h)
 const statesData: Record<string, { name: string; impressions: string; visualizations: string; cost: string; cpv: string; cpm: string }> = {
-  "MG": { name: "Minas Gerais", impressions: "139.525", visualizations: "41.562", cost: "1.405,61", cpv: "0,03", cpm: "10,07" },
-  "PB": { name: "Paraíba", impressions: "50.098", visualizations: "13.708", cost: "449,01", cpv: "0,03", cpm: "8,96" },
-  "PA": { name: "Pará", impressions: "76.084", visualizations: "16.817", cost: "551,20", cpv: "0,03", cpm: "7,24" },
-  "AL": { name: "Alagoas", impressions: "41.776", visualizations: "11.015", cost: "363,82", cpv: "0,03", cpm: "8,71" },
-  "SC": { name: "Santa Catarina", impressions: "53.701", visualizations: "16.908", cost: "565,48", cpv: "0,03", cpm: "10,53" },
-  "RJ": { name: "Rio de Janeiro", impressions: "117.313", visualizations: "34.557", cost: "1.205,79", cpv: "0,03", cpm: "10,28" },
-  "RN": { name: "Rio Grande do Norte", impressions: "38.391", visualizations: "10.102", cost: "337,50", cpv: "0,03", cpm: "8,79" },
-  "CE": { name: "Ceará", impressions: "107.407", visualizations: "27.587", cost: "934,97", cpv: "0,03", cpm: "8,70" },
-  "AP": { name: "Amapá", impressions: "6.141", visualizations: "1.372", cost: "44,33", cpv: "0,03", cpm: "7,22" },
-  "PE": { name: "Pernambuco", impressions: "113.129", visualizations: "31.058", cost: "1.047,95", cpv: "0,03", cpm: "9,26" },
-  "BA": { name: "Bahia", impressions: "144.497", visualizations: "38.498", cost: "1.284,37", cpv: "0,03", cpm: "8,89" },
-  "MT": { name: "Mato Grosso", impressions: "28.162", visualizations: "7.258", cost: "245,99", cpv: "0,03", cpm: "8,73" },
-  "AM": { name: "Amazonas", impressions: "39.807", visualizations: "10.296", cost: "341,63", cpv: "0,03", cpm: "8,58" },
-  "MS": { name: "Mato Grosso do Sul", impressions: "20.450", visualizations: "5.615", cost: "192,75", cpv: "0,03", cpm: "9,43" },
-  "RS": { name: "Rio Grande do Sul", impressions: "71.966", visualizations: "23.414", cost: "756,47", cpv: "0,03", cpm: "10,51" },
-  "ES": { name: "Espírito Santo", impressions: "33.195", visualizations: "9.022", cost: "298,39", cpv: "0,03", cpm: "8,99" },
-  "PR": { name: "Paraná", impressions: "71.381", visualizations: "23.083", cost: "779,94", cpv: "0,03", cpm: "10,93" },
-  "RR": { name: "Roraima", impressions: "5.351", visualizations: "1.337", cost: "46,12", cpv: "0,03", cpm: "8,62" },
-  "SP": { name: "São Paulo", impressions: "314.046", visualizations: "100.625", cost: "3.516,48", cpv: "0,03", cpm: "11,20" },
-  "RO": { name: "Rondônia", impressions: "14.902", visualizations: "3.926", cost: "129,89", cpv: "0,03", cpm: "8,72" },
-  "PI": { name: "Piauí", impressions: "30.055", visualizations: "7.511", cost: "246,45", cpv: "0,03", cpm: "8,20" },
-  "TO": { name: "Tocantins", impressions: "11.053", visualizations: "2.583", cost: "89,46", cpv: "0,03", cpm: "8,09" },
-  "GO": { name: "Goiás", impressions: "55.218", visualizations: "15.906", cost: "552,04", cpv: "0,03", cpm: "10,00" },
-  "SE": { name: "Sergipe", impressions: "23.709", visualizations: "6.238", cost: "208,69", cpv: "0,03", cpm: "8,80" },
-  "DF": { name: "Distrito Federal", impressions: "21.821", visualizations: "638", cost: "233,78", cpv: "0,04", cpm: "10,71" },
-  "AC": { name: "Acre", impressions: "7.612", visualizations: "191", cost: "62,90", cpv: "0,03", cpm: "8,26" },
-  "MA": { name: "Maranhão", impressions: "74.256", visualizations: "17.509", cost: "556,02", cpv: "0,03", cpm: "7,49" }
+  "PA": { name: "Pará", impressions: "283.493", visualizations: "63.394", cost: "1471,05", cpv: "0,02", cpm: "5,19" },
+  "AP": { name: "Amapá", impressions: "21.753", visualizations: "4.893", cost: "114,53", cpv: "0,02", cpm: "5,26" },
+  "MA": { name: "Maranhão", impressions: "277.109", visualizations: "68.820", cost: "1516,98", cpv: "0,02", cpm: "5,47" },
+  "TO": { name: "Tocantins", impressions: "39.599", visualizations: "7.657", cost: "223,27", cpv: "0,03", cpm: "5,64" },
+  "AC": { name: "Acre", impressions: "28.147", visualizations: "7.038", cost: "160,69", cpv: "0,02", cpm: "5,71" },
+  "RR": { name: "Roraima", impressions: "20.597", visualizations: "4.802", cost: "118,48", cpv: "0,02", cpm: "5,75" },
+  "PI": { name: "Piauí", impressions: "117.862", visualizations: "30.236", cost: "691,66", cpv: "0,02", cpm: "5,87" },
+  "RO": { name: "Rondônia", impressions: "59.559", visualizations: "15.708", cost: "353,16", cpv: "0,02", cpm: "5,93" },
+  "AM": { name: "Amazonas", impressions: "145.679", visualizations: "35.725", cost: "867,18", cpv: "0,02", cpm: "5,95" },
+  "MT": { name: "Mato Grosso", impressions: "104.836", visualizations: "22.264", cost: "625,85", cpv: "0,03", cpm: "5,97" },
+  "CE": { name: "Ceará", impressions: "416.213", visualizations: "111.998", cost: "2517,79", cpv: "0,02", cpm: "6,05" },
+  "ES": { name: "Espírito Santo", impressions: "127.377", visualizations: "30.557", cost: "773,28", cpv: "0,03", cpm: "6,07" },
+  "MS": { name: "Mato Grosso do Sul", impressions: "76.974", visualizations: "16.981", cost: "470,79", cpv: "0,03", cpm: "6,12" },
+  "AL": { name: "Alagoas", impressions: "157.250", visualizations: "44.025", cost: "985,83", cpv: "0,02", cpm: "6,27" },
+  "RN": { name: "Rio Grande do Norte", impressions: "141.202", visualizations: "39.731", cost: "894,50", cpv: "0,02", cpm: "6,33" },
+  "BA": { name: "Bahia", impressions: "527.717", visualizations: "143.058", cost: "3352,56", cpv: "0,02", cpm: "6,35" },
+  "SE": { name: "Sergipe", impressions: "84.923", visualizations: "23.642", cost: "547,74", cpv: "0,02", cpm: "6,45" },
+  "PB": { name: "Paraíba", impressions: "190.434", visualizations: "56.042", cost: "1234,36", cpv: "0,02", cpm: "6,48" },
+  "PE": { name: "Pernambuco", impressions: "421.921", visualizations: "120.378", cost: "2766,30", cpv: "0,02", cpm: "6,56" },
+  "MG": { name: "Minas Gerais", impressions: "536.186", visualizations: "144.380", cost: "3527,99", cpv: "0,02", cpm: "6,58" },
+  "RS": { name: "Rio Grande do Sul", impressions: "296.414", visualizations: "86.121", cost: "1986,62", cpv: "0,02", cpm: "6,70" },
+  "SC": { name: "Santa Catarina", impressions: "214.718", visualizations: "61.023", cost: "1462,64", cpv: "0,02", cpm: "6,81" },
+  "DF": { name: "Distrito Federal", impressions: "72.790", visualizations: "17.392", cost: "510,75", cpv: "0,03", cpm: "7,02" },
+  "RJ": { name: "Rio de Janeiro", impressions: "410.187", visualizations: "115.360", cost: "2878,71", cpv: "0,02", cpm: "7,02" },
+  "GO": { name: "Goiás", impressions: "181.947", visualizations: "47.004", cost: "1277,53", cpv: "0,03", cpm: "7,02" },
+  "PR": { name: "Paraná", impressions: "246.625", visualizations: "68.473", cost: "1803,79", cpv: "0,03", cpm: "7,31" },
+  "SP": { name: "São Paulo", impressions: "1.053.370", visualizations: "306.577", cost: "8004,66", cpv: "0,03", cpm: "7,60" },
 };
 
 type Metric = 'visualizations' | 'cost' | 'cpv' | 'cpm' | 'impressions';
@@ -75,26 +75,26 @@ export default function Dashboard() {
     })
     .slice(0, 5);
 
-  // Vidro jateado com glow sutil em roxo escuro (#780DA6)
   const glassCard = "bg-white/[0.02] border border-[#780DA6]/20 backdrop-blur-xl rounded-[2rem] shadow-[0_8px_32px_rgba(120,13,166,0.1)] transition-all duration-300 hover:bg-white/[0.04] hover:border-[#D99ACE]/40";
 
+  // Insights customizados baseados na Análise das Primeiras 48h
   const insights = [
-    { title: "Densidade de Volume", text: "São Paulo representa a maior tração com mais de 100k views, porém possui o CPM mais caro (R$ 11,20).", icon: "🏙️", color: "text-[#D99ACE]" },
-    { title: "Zona de Eficiência", text: "O eixo Norte/Nordeste possui os CPMs abaixo de R$ 7,50, sendo as áreas de maior rentabilidade da verba.", icon: "📍", color: "text-[#D92B04]" },
-    { title: "Projeção Orgânica", text: "Mantendo o histórico da artista (1:4), as 486 mil views compradas devem impulsionar 2 milhões orgânicas.", icon: "🚀", color: "text-[#780DA6]" },
-    { title: "Saúde da Conta", text: "CPV sustentado em exatos R$ 0,03. A precisão da segmentação evitou dispersão de cliques.", icon: "🎯", color: "text-[#8C142A]" }
+    { title: "Densidade de Volume", text: "São Paulo estourou a tração com mais de 306k views pagas, essencial para posicionar a música no Sudeste.", icon: "🏙️", color: "text-[#D99ACE]" },
+    { title: "Eficiência Máxima", text: "O Pará assumiu a liderança de rentabilidade do Brasil (CPM de R$ 5,19), gerando mais de 63k views com extrema facilidade.", icon: "📍", color: "text-[#D92B04]" },
+    { title: "Projeção Orgânica", text: "Com 1.69M de views compradas e histórico (1:4), o tráfego pago deve induzir mais de 5 milhões de reproduções orgânicas.", icon: "🚀", color: "text-[#780DA6]" },
+    { title: "Estratégia de Conteúdo", text: "Termos ligados a 'Lançamento Forró' e conexões com 'Iguinho e Lulinha' estão validando o interesse cruzado do público.", icon: "🎯", color: "text-[#8C142A]" }
   ];
 
   const suggestions = [
-    { title: "Desmame de São Paulo", text: "Reduzir 10% do orçamento de SP (CPM R$ 11,20) e alocar nos Top 3 mais baratos (AP, PA, MA) para baixar o Custo Efetivo." },
-    { title: "Impulso Regionalizado", text: "Criar variações de anúncios no YouTube focados com linguagem regional para o Nordeste, aumentando o CTR." },
-    { title: "Acompanhamento Orgânico", text: "Exportar métricas do Studio nas próximas 48h para confirmar se o engajamento natural ultrapassou o Ads." }
+    { title: "Escala Direcionada", text: "Aumentar progressivamente o budget diário. A campanha sustentou o CPV a R$ 0,02 e derrubou o CPM médio para R$ 6,58 (sinal de alta aceitação)." },
+    { title: "Invasão no Nordeste", text: "Replicar a estratégia vencedora do Pará (PA) para os estados limítrofes, absorvendo todo o público regional a custo mínimo." },
+    { title: "Capitalizar em São Paulo", text: "SP exige 20% da verba (CPM R$ 7,60), mas é vital. Mantenha para continuar engatilhando o algoritmo de Recomendados do YouTube." }
   ];
 
   return (
     <div className="min-h-screen bg-[#0D0D0D] text-zinc-100 p-4 md:p-8 lg:p-12 font-sans selection:bg-[#D92B04] selection:text-white overflow-x-hidden relative">
       
-      {/* LUZES AMBIENTES NEON DA CAPA */}
+      {/* LUZES AMBIENTES */}
       <div className="fixed top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#780DA6]/10 blur-[120px] rounded-full pointer-events-none" />
       <div className="fixed bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#8C142A]/10 blur-[100px] rounded-full pointer-events-none" />
 
@@ -106,16 +106,16 @@ export default function Dashboard() {
             <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white leading-none">
               <span className="text-[#D92B04] drop-shadow-[0_0_10px_rgba(217,43,4,0.3)]">DASH</span> <span className="text-[#780DA6]">|</span> Mari Fernandez
             </h1>
-            <p className="text-[#D99ACE] font-bold text-[10px] tracking-[0.4em] uppercase italic opacity-80 mt-2">BI Analytics • No Chão da Sala</p>
+            <p className="text-[#D99ACE] font-bold text-[10px] tracking-[0.4em] uppercase italic opacity-80 mt-2">BI Analytics • No Chão da Sala (48h)</p>
           </div>
           <div className="flex gap-3">
              <div className={`${glassCard} px-6 py-3`}>
                 <p className="text-[9px] text-zinc-400 font-black uppercase tracking-widest mb-1 italic">Impr. Ads Totais</p>
-                <p className="text-xl font-black text-white leading-none">1.713.778</p>
+                <p className="text-xl font-black text-white leading-none">6.254.882</p>
              </div>
              <div className={`${glassCard} px-6 py-3 border-[#D92B04]/40 shadow-[0_0_20px_rgba(217,43,4,0.15)]`}>
                 <p className="text-[9px] text-[#D92B04] font-black uppercase tracking-widest mb-1 italic">CPV Campanha</p>
-                <p className="text-xl font-black text-white leading-none italic">R$ 0,03</p>
+                <p className="text-xl font-black text-white leading-none italic">R$ 0,02</p>
              </div>
           </div>
         </header>
@@ -124,17 +124,17 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className={`${glassCard} p-6`}>
             <h3 className="text-[10px] font-bold text-[#D99ACE] uppercase tracking-widest mb-1">Views Totais (Projetadas)</h3>
-            <p className="text-3xl font-black text-white">{formatNum(1994801)}</p>
+            <p className="text-3xl font-black text-white">{formatNum(6773116)}</p>
             <p className="text-[9px] text-[#8C142A] mt-2 font-black italic uppercase">Estimativa Base 1:4</p>
           </div>
           <div className={`${glassCard} p-6`}>
             <h3 className="text-[10px] font-bold text-[#D99ACE] uppercase tracking-widest mb-1">Tração Orgânica (Est.)</h3>
-            <p className="text-3xl font-black text-white">{formatNum(1508264)}</p>
+            <p className="text-3xl font-black text-white">{formatNum(5079837)}</p>
             <p className="text-[9px] text-[#780DA6] mt-2 font-black uppercase tracking-tighter italic">Efeito Multiplicador</p>
           </div>
           <div onClick={() => setActiveMetric('visualizations')} className={`${glassCard} p-6 cursor-pointer ${activeMetric === 'visualizations' ? 'border-[#D92B04] bg-[#D92B04]/10 shadow-[0_0_15px_rgba(217,43,4,0.2)]' : ''}`}>
             <h3 className="text-[10px] font-bold text-[#D99ACE] uppercase tracking-widest mb-1">Views Pagas (G. Ads)</h3>
-            <p className="text-3xl font-black text-white">{formatNum(486537)}</p>
+            <p className="text-3xl font-black text-white">{formatNum(1693279)}</p>
             <p className="text-[9px] text-zinc-400 mt-2 font-bold uppercase italic">Fator de Impulso Real</p>
           </div>
         </div>
@@ -142,16 +142,16 @@ export default function Dashboard() {
         {/* FINANCEIRO */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div onClick={() => setActiveMetric('cost')} className={`${glassCard} md:col-span-2 p-6 cursor-pointer ${activeMetric === 'cost' ? 'border-[#D92B04] bg-[#D92B04]/10' : ''}`}>
-            <h3 className="text-[10px] font-black text-[#D92B04] uppercase tracking-widest mb-1 italic">Investimento Faturado</h3>
-            <p className="text-3xl md:text-[2.6rem] font-black text-white leading-none whitespace-nowrap">R$ {formatNum(16468.89, false, 2)}</p>
+            <h3 className="text-[10px] font-black text-[#D92B04] uppercase tracking-widest mb-1 italic">Investimento Faturado (48h)</h3>
+            <p className="text-3xl md:text-[2.6rem] font-black text-white leading-none whitespace-nowrap">R$ {formatNum(41138.69, false, 2)}</p>
           </div>
           <div onClick={() => setActiveMetric('cpv')} className={`${glassCard} p-6 cursor-pointer flex flex-col justify-center items-center ${activeMetric === 'cpv' ? 'border-[#D92B04] bg-[#D92B04]/10' : ''}`}>
             <h3 className="text-[10px] font-bold text-[#D99ACE] uppercase tracking-widest mb-1">CPV Médio</h3>
-            <p className="text-2xl font-black text-white italic">R$ 0,03</p>
+            <p className="text-2xl font-black text-white italic">R$ 0,02</p>
           </div>
           <div onClick={() => setActiveMetric('cpm')} className={`${glassCard} p-6 cursor-pointer flex flex-col justify-center items-center ${activeMetric === 'cpm' ? 'border-[#D92B04] bg-[#D92B04]/10' : ''}`}>
             <h3 className="text-[10px] font-bold text-[#D99ACE] uppercase tracking-widest mb-1">CPM Geral</h3>
-            <p className="text-2xl font-black text-white italic opacity-90">R$ 9,61</p>
+            <p className="text-2xl font-black text-white italic opacity-90">R$ 6,58</p>
           </div>
         </div>
 
