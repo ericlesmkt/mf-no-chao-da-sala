@@ -25,8 +25,6 @@ export default function BrazilMap({ activeState, onStateClick, data, activeMetri
     return val;
   };
 
-  // CÁLCULO DINÂMICO DE ESCALA (A MÁGICA DO BI)
-  // Agora o mapa descobre sozinho qual é o estado mais forte e o mais fraco da campanha atual
   const { maxValues, minValues } = useMemo(() => {
     const metrics = ['impressions', 'visualizations', 'cost', 'cpv', 'cpm'] as const;
     const max: Record<string, number> = {};
@@ -53,7 +51,8 @@ export default function BrazilMap({ activeState, onStateClick, data, activeMetri
               
               const getHeatmapColor = () => {
                 if (isActive) return "#ffffff"; 
-                if (!stateData) return "rgba(255,255,255,0.05)";
+                // Cor base do mapa vazio misturando roxo e dark (#780DA6 bem transparente)
+                if (!stateData) return "rgba(120, 13, 166, 0.08)";
                 
                 const val = parseValue(stateData[activeMetric]);
                 const max = maxValues[activeMetric];
@@ -61,7 +60,6 @@ export default function BrazilMap({ activeState, onStateClick, data, activeMetri
                 
                 let intensity;
                 
-                // Lógica invertida para custo: CPM/CPV menor brilha mais!
                 if (activeMetric === 'cpv' || activeMetric === 'cpm') {
                   const range = max - min;
                   intensity = range === 0 ? 0.8 : 1 - ((val - min) / range);
@@ -70,16 +68,17 @@ export default function BrazilMap({ activeState, onStateClick, data, activeMetri
                   intensity = Math.max(0.25, Math.min(1, val / max));
                 }
                 
-                return `rgba(255, 90, 0, ${intensity})`; 
+                // Usando o RGB de #D92B04 (217, 43, 4) para o mapa de calor
+                return `rgba(217, 43, 4, ${intensity})`; 
               };
 
               return (
                 <Geography key={geo.rsmKey} geography={geo} onClick={() => onStateClick(stateId)}
                   className="transition-all duration-300 outline-none"
                   style={{
-                    default: { fill: getHeatmapColor(), stroke: "rgba(0,0,0,0.5)", strokeWidth: 0.5 },
-                    hover: { fill: "#ff7a33", stroke: "#fff", strokeWidth: 2, cursor: "pointer" },
-                    pressed: { fill: "#cc4800" },
+                    default: { fill: getHeatmapColor(), stroke: "rgba(13,13,13,0.8)", strokeWidth: 0.8 },
+                    hover: { fill: "#D99ACE", stroke: "#fff", strokeWidth: 2, cursor: "pointer" },
+                    pressed: { fill: "#8C142A" },
                   }}
                 />
               );
@@ -93,13 +92,12 @@ export default function BrazilMap({ activeState, onStateClick, data, activeMetri
             let displayValue = (activeMetric === 'cost' || activeMetric === 'cpm' || activeMetric === 'cpv') 
                                ? `R$ ${stateData[activeMetric]}` : abbreviateNum(stateData[activeMetric]);
             
-            // Corrige a exibição de custo para não quebrar o layout se o número for longo
             if (activeMetric === 'cost') displayValue = `R$ ${stateData.cost.split(',')[0]}`;
 
             return (
               <Marker key={id} coordinates={coords}>
-                <text y={-8} textAnchor="middle" fill="#fff" fontSize={12} className="font-black pointer-events-none drop-shadow-2xl uppercase italic tracking-tighter">{id}</text>
-                <text y={8} textAnchor="middle" fill="#ffd1b3" fontSize={8} className="font-black pointer-events-none drop-shadow-2xl italic opacity-90">{displayValue}</text>
+                <text y={-8} textAnchor="middle" fill="#fff" fontSize={12} className="font-black pointer-events-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] uppercase italic tracking-tighter">{id}</text>
+                <text y={8} textAnchor="middle" fill="#D99ACE" fontSize={8} className="font-black pointer-events-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] italic opacity-90">{displayValue}</text>
               </Marker>
             );
           })}
